@@ -62,6 +62,7 @@ slowTyping("           '-------'\n\n")
 
 
 choice = input("\nType Start to begin the game or Credits to see them \n\n> ").strip().title()
+clear_screen()
 
 # ==========================================
 #                PLAY GAME
@@ -73,6 +74,7 @@ if choice == 'Start':
 
     slowTyping("Beginning the game...", 0.05)
     time.sleep(1)
+    clear_screen()
 
     # Player statistics - stats
     coins = 0
@@ -151,6 +153,7 @@ if choice == 'Start':
         print("7. Quit")
 
         command = input("\nChoose an option\n> ").strip().lower()
+        clear_screen()
 
         # ----------------------------------
         #      OPTION 1: FLIP THE COIN
