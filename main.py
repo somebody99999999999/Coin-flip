@@ -297,7 +297,7 @@ if choice == 'Start':
 
             else:
                 print(
-                    f"\nYou need {prestige_requirement} coins "
+                    f"You need {prestige_requirement} coins "
                     f"to prestige!"
                 )
 
@@ -331,6 +331,7 @@ if choice == 'Start':
             else:
                 print("\nReset cancelled.")
                 time.sleep(1.25)
+                clear_screen()
 
         # --------------------------------
         #          OPTION 7: QUIT
