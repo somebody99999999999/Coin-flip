@@ -355,7 +355,7 @@ if choice == 'Start':
 #            CREDITS
 # ----------------------------------
 elif choice == 'Credits':
-    os.system('cls||clear')
+    clear_screen()
     slowTyping("-----------\n", delay=0.05)
     slowTyping("  Credits", delay=0.1)
     slowTyping("\n-----------", delay=0.05)
