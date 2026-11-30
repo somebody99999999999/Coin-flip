@@ -122,7 +122,7 @@ if choice == 'Start':
         print(f"Jackpot Level: {jackpot_level}\n")
         print(f"Prestige Points: {prestige_points}")
         print(f"Prestige Bonus: x{prestige_bonus:.2f}")
-        print(f"You Can Prestige At: {prestige_requirement} coins\n")
+        print(f"\nYou Can Prestige At: {prestige_requirement} coins\n")
 
         # Show the result percentages after the first flip.
         if total_flips > 0:
@@ -153,7 +153,6 @@ if choice == 'Start':
         print("7. Quit")
 
         command = input("\nChoose an option\n> ").strip().lower()
-        clear_screen()
 
         # ----------------------------------
         #      OPTION 1: FLIP THE COIN
@@ -186,9 +185,10 @@ if choice == 'Start':
             # Jackpot upgrades provides a better chance for bonus coins - extra coins.
             jackpot_chance = min(10 + jackpot_level * 5, 50)
 
-            print("-------------------------------------")
-            print(f"          IT LANDED ON {result}!")
-            print("-------------------------------------")
+            clear_screen()
+            print("------------------------------------")
+            print(f"        IT LANDED ON {result}!")
+            print("------------------------------------")
 
             show_coin(result)
 
@@ -202,6 +202,7 @@ if choice == 'Start':
                 print(f"JACKPOT! Bonus +{bonus} coins!")
 
             input("\nPress Enter to continue...")
+            clear_screen()
 
         # ----------------------------------
         #    OPTION 2: MULTIPLIER UPGRADE
@@ -268,6 +269,7 @@ if choice == 'Start':
 
             print("================================")
             input("\nPress Enter to return to the shop...")
+            clear_screen()
 
         # ----------------------------------
         #        OPTION 5: PRESTIGE
@@ -297,7 +299,7 @@ if choice == 'Start':
 
             else:
                 print(
-                    f"You need {prestige_requirement} coins "
+                    f"\nYou need {prestige_requirement} coins "
                     f"to prestige!"
                 )
 
@@ -308,7 +310,7 @@ if choice == 'Start':
         # ----------------------------------
         elif command == "6":
 
-            confirm = input("Reset all progress? Type yes to confirm: ").strip().lower()
+            confirm = input("\nReset all progress? Type yes to confirm: ").strip().lower()
             
             if confirm == "yes":
                 coins = 0
@@ -340,7 +342,7 @@ if choice == 'Start':
 
             clear_screen()
             slowTyping("The coin stops spinning...\n", 0.04)
-            slowTyping("\nThanks for playing Jackpot!\n\n", 0.04)
+            slowTyping("\nThanks for playing Jackpot!\n\n\n", 0.04)
             
             # Just stops the main game from running
             running = False
