@@ -177,10 +177,7 @@ if choice == 'Start':
                 tails_count += 1
 
             # Calculate the reward.
-            reward = max(
-                1,
-                int(multiplier * prestige_bonus)
-            )
+            reward = max(1, int(multiplier * prestige_bonus))
 
             # Jackpot upgrades provides a better chance for bonus coins - extra coins.
             jackpot_chance = min(10 + jackpot_level * 5, 50)
@@ -234,7 +231,7 @@ if choice == 'Start':
                 jackpot_level += 1
 
 
-                jackpot_cost = int(jackpot_cost * 3)
+                jackpot_cost = int(jackpot_cost * 2.5)
 
                 print("\nJackpot upgraded!\n")
                 print("Your chance of a bonus is now higher!")
@@ -303,7 +300,7 @@ if choice == 'Start':
                     f"to prestige!"
                 )
 
-            time.sleep(1.44)
+            time.sleep(1.45)
 
         # ----------------------------------
         #     OPTION 6: RESET THE GAME
