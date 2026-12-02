@@ -236,12 +236,12 @@ if choice == 'Start':
 
                 jackpot_cost = int(jackpot_cost * 3)
 
-                print("\nJackpot upgraded!")
+                print("\nJackpot upgraded!\n")
                 print("Your chance of a bonus is now higher!")
             else:
                 print("\nNot enough coins!")
 
-            time.sleep(1.2)
+            time.sleep(1.45)
 
         # ----------------------------------
         #     OPTION 4: VIEW STATISTICS
