@@ -162,6 +162,7 @@ if choice == 'Start':
             clear_screen()
             
             # Controls how fast the text goes by in the terminal - the 0.20 and beyond
+            clear_screen()
             slowTyping("Flipping the coin now", 0.20)
             slowTyping("...\n\n", 0.25)
 
@@ -182,6 +183,8 @@ if choice == 'Start':
             # Jackpot upgrades provides a better chance for bonus coins - extra coins.
             jackpot_chance = min(10 + jackpot_level * 5, 50)
 
+            # Need two because it won't fully clear the screen with only one
+            clear_screen()
             clear_screen()
             print("------------------------------------")
             print(f"        IT LANDED ON {result}!")
@@ -245,6 +248,7 @@ if choice == 'Start':
         # ----------------------------------
         elif command == "4":
 
+            clear_screen()
             clear_screen()
             print("========== STATISTICS ==========")
             print(f"Total flips: {total_flips}\n")
@@ -337,6 +341,7 @@ if choice == 'Start':
         # --------------------------------
         elif command == "7":
 
+            clear_screen()
             clear_screen()
             slowTyping("The coin stops spinning...\n", 0.04)
             slowTyping("\nThanks for playing Jackpot!\n\n\n", 0.04)
