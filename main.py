@@ -314,6 +314,7 @@ if choice == 'Start':
             confirm = input("\nReset all progress? Type yes to confirm: ").strip().lower()
             
             if confirm == "yes":
+                clear_screen()
                 coins = 0
                 total_flips = 0
                 heads_count = 0
