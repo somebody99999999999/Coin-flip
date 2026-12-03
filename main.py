@@ -344,9 +344,8 @@ if choice == 'Start':
 
             clear_screen()
             clear_screen()
-            slowTyping("The coin stops spinning...\n", 0.04)
+            slowTyping("The coin stops spinning...\n\n", 0.04)
             slowTyping("\nThanks for playing Jackpot!\n\n", 0.04)
-            slowTyping("\n Come again and flip the coin once more...\n\n", 0.04)
             
             # Just stops the main game from running
             running = False
