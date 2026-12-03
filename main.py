@@ -345,7 +345,14 @@ if choice == 'Start':
             clear_screen()
             clear_screen()
             slowTyping("The coin stops spinning...\n\n", 0.04)
-            slowTyping("\nThanks for playing Jackpot!\n\n", 0.04)
+            slowTyping("\nThanks for playing Jackpot!\n", 0.04)
+
+            time.sleep(1.60)
+            clear_screen()
+            clear_screen()
+
+            slowTyping("\nIf you wish to play again\n\n", 0.04)
+            slowTyping("\nPress the up arrow and the return/enter button's one after another\n\n\n", 0.04)
             
             # Just stops the main game from running
             running = False
@@ -355,6 +362,7 @@ if choice == 'Start':
         #          INVALID INPUT
         # --------------------------------
         else:
+            # If they pick anything other then the vaild one to seven options this happens
             print("\nInvalid option!\nYou need to Choose from 1-7.")
 
             time.sleep(2)
@@ -368,7 +376,20 @@ elif choice == 'Credits':
     clear_screen()
     slowTyping("-----------\n", delay=0.05)
     slowTyping("  Credits", delay=0.1)
-    slowTyping("\n-----------", delay=0.05)
+    slowTyping("\n-----------\n", delay=0.05)
     slowTyping("\nDeveloper - Eduardo R.\n", delay=0.05)
     slowTyping("\nPast names - LUCKY STREAK\n\n", delay=0.05)
-    # slowTyping("\nI had gotten the inspiration for this project from Brian Le's Honey The Bunny Game \nSo I'll just like to thank him for the idea and the inspiration", delay=0.09)
+    time.sleep(3.5)
+    clear_screen()
+
+    slowTyping("-----------\n", delay=0.05)
+    slowTyping("  Credits", delay=0.1)
+    slowTyping("\n-----------\n", delay=0.05)
+
+    slowTyping("\nI had gotten the inspiration for this project\n\n")
+    time.sleep(2)
+
+    slowTyping("From Brian Le's - Honey The Bunny Game\n\n")
+    time.sleep(2)
+    
+    slowTyping("So I'll just like to thank him for the inspiration that I got from his game\n\n\n", delay=0.05)
