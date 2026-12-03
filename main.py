@@ -382,6 +382,11 @@ elif choice == 'Credits':
     time.sleep(3.5)
     clear_screen()
 
+    slowTyping("\nBut wait there's more...")
+    time.sleep(3)
+    clear_screen()
+    clear_screen()
+
     slowTyping("-----------\n", delay=0.05)
     slowTyping("  Credits", delay=0.1)
     slowTyping("\n-----------\n", delay=0.05)
@@ -393,3 +398,12 @@ elif choice == 'Credits':
     time.sleep(2)
     
     slowTyping("So I'll just like to thank him for the inspiration that I got from his game\n\n\n", delay=0.05)
+    time.sleep(2.5)
+
+    slowTyping("If you wish to play the OG and his game...\n\n")
+    time.sleep(2.5)
+
+    slowTyping("You can here just copy and paste this link into a new tab of your choice\n\n")
+    time.sleep(2.5)
+
+    print(" https://github.com/BrianSE-crtl/Cookie_Clicker ")
