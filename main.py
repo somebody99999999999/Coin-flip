@@ -331,7 +331,7 @@ if choice == 'Start':
                 prestige_requirement = 1000
 
                 print("\nGame reset successfully!")
-                time.sleep(1.35)
+                time.sleep(1.42)
             else:
                 print("\nReset cancelled.")
                 time.sleep(1.25)
