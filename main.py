@@ -416,13 +416,13 @@ elif choice == 'Credits':
     time.sleep(2.5)
     clear_screen()
 
-    slowTyping("Getting Link Now...")
+    slowTyping("Getting Link Now...\n")
     time.sleep(3.2)
 
-    slowTyping("Link Found...")
+    slowTyping("Link Found...\n")
     time.sleep(2.5)
 
-    slowTyping("Printing Link Now...")
+    slowTyping("Printing Link Now...\n")
     time.sleep(2.5)
 
     clearKeyboard()
