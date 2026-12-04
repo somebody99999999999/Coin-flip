@@ -381,6 +381,7 @@ if choice == 'Start':
 # ----------------------------------
 elif choice == 'Credits':
 
+    clearKeyboard()
     clear_screen()
     slowTyping("-----------\n", delay=0.05)
     slowTyping("  Credits", delay=0.1)
@@ -411,7 +412,18 @@ elif choice == 'Credits':
     slowTyping("If you wish to play the OG and his game...\n\n")
     time.sleep(2.5)
 
-    slowTyping("You can here just copy and paste this link into a new tab of your choice\n\n")
+    slowTyping("You can just click the link as it appears or when it gets the link to it\n\n")
+    time.sleep(2.5)
+    clear_screen()
+
+    slowTyping("Getting Link Now...")
+    time.sleep(3.2)
+
+    slowTyping("Link Found...")
     time.sleep(2.5)
 
-    print("https://github.com/BrianSE-crtl/Cookie_Clicker\n\n")
+    slowTyping("Printing Link Now...")
+    time.sleep(2.5)
+
+    clearKeyboard()
+    print("https://github.com/BrianSE-crtl/Cookie_Clicker\n")
