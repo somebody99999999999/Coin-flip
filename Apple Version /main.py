@@ -164,12 +164,12 @@ if choice == 'Start':
         print("-------------------------------------")
         print("1. Flip the Coin\n")
         print(
-            f"2. Multiplier Upgrade - Level \n{multiplier_level}"
-            f" - Cost: {multiplier_cost} coins"
+            f"2. Multiplier Upgrade - Level {multiplier_level}"
+            f" - Cost: {multiplier_cost} coins\n"
         )
         print(
-            f"3. Jackpot Upgrade - Level \n{jackpot_level}"
-            f" - Cost: {jackpot_cost} coins"
+            f"3. Jackpot Upgrade - Level {jackpot_level}"
+            f" - Cost: {jackpot_cost} coins\n"
         )
         print("4. View Stats\n")
         print("5. Prestige\n")
