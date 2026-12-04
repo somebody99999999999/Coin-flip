@@ -406,4 +406,4 @@ elif choice == 'Credits':
     slowTyping("You can here just copy and paste this link into a new tab of your choice\n\n")
     time.sleep(2.5)
 
-    print(" https://github.com/BrianSE-crtl/Cookie_Clicker ")
+    print("https://github.com/BrianSE-crtl/Cookie_Clicker\n\n")
