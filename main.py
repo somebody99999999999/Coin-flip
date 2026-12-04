@@ -2,6 +2,9 @@ import os
 import time
 import random
 
+# Checks if any keys on the keybroad have been preshed on windows
+import msvcrt
+
 # Just removes the dumb text that just appears at the top of the terminal
 os.system('cls' if os.name == 'nt' else 'clear')
 
@@ -9,6 +12,10 @@ os.system('cls' if os.name == 'nt' else 'clear')
 #             COIN FLIP: JACKPOT
 # ==========================================
 
+# Makes it so that they can't type during the slowTypeing and also makes it so that the computer doesn't read the keyboard inputs on windows
+def clearKeyboard():
+    while msvcrt.kbhit():
+        msvcrt.getch() # Reads and gets rid of the pressed key inputs
 
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -48,8 +55,8 @@ def show_coin(side):
 #          MAIN MENU - TITLE SCREEN
 # ==========================================
 
+clearKeyboard()
 clear_screen()
-
 slowTyping("-------------------------------------\n", 0.02)
 slowTyping("       Coin Flip: Jackpot\n", 0.04)
 slowTyping("-------------------------------------\n", 0.02)
@@ -61,6 +68,7 @@ slowTyping("          \\         /\n")
 slowTyping("           '-------'\n\n")
 
 
+clearKeyboard()
 choice = input("\nType Start to begin the game or Credits to see them \n\n> ").strip().title()
 clear_screen()
 
