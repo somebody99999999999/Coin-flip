@@ -17,6 +17,7 @@ os.system('cls' if os.name == 'nt' else 'clear')
 #             COIN FLIP: JACKPOT
 # ==========================================
 
+
 # Makes it so that they can't type during the slowTypeing so the game don't break and the rest after the def is everything it NEEDS for a apple computer to work
 
 def clearKeyboard():
@@ -30,8 +31,6 @@ try:
 
 finally:
     termios.tcsetattr(sys.stdin, termios.TCSADRAIN, oldSettings)
-
-# End of apple working code
 
 
 def clear_screen():
