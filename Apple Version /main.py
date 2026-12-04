@@ -101,7 +101,7 @@ if choice == 'Start':
     clear_screen()
 
     # Player statistics - stats
-    coins = 0
+    coins = 1000
     total_flips = 0
     heads_count = 0
     tails_count = 0
@@ -172,7 +172,7 @@ if choice == 'Start':
             f" - Cost: {jackpot_cost} coins\n"
         )
         print("4. View Stats\n")
-        print("5. Prestige\n")
+        print("5. Prestige - Rebrith\n")
         print("6. Reset Game\n")
         print("7. Quit")
 
@@ -184,11 +184,14 @@ if choice == 'Start':
         if command == "1":
 
             clear_screen()
-            
-            # Controls how fast the text goes by in the terminal - the 0.20 and beyond
             clear_screen()
+            
+            clearKeyboard()
+
+            # Controls how fast the text goes by in the terminal - the 0.20 and beyond
             slowTyping("Flipping the coin now", 0.10)
             slowTyping("...\n\n", 0.25)
+            clearKeyboard()
 
             # Choose heads or tails randomly.
             result = random.choice(["HEADS", "TAILS"])
@@ -318,9 +321,10 @@ if choice == 'Start':
                 # Make the next prestige more difficult.
                 prestige_requirement *= 1.5
 
-                print("\nPRESTIGE SUCCESSFUL!")
-                print(f"Prestige points: {prestige_points}")
+                print("\nPRESTIGE SUCCESSFUL!\n")
+                print(f"Prestige points: {prestige_points}\n")
                 print("Your permanent bonus has increased!")
+                time.sleep(3.2)
 
             else:
                 print(
