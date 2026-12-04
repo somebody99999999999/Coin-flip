@@ -11,6 +11,8 @@ import select
 # Just removes the dumb text that just appears at the top of the terminal
 os.system('cls' if os.name == 'nt' else 'clear')
 
+
+# Where I planned out how it would look
 # ==========================================
 #             COIN FLIP: JACKPOT
 # ==========================================

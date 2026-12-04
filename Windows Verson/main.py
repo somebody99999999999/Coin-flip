@@ -5,37 +5,23 @@ import random
 # Checks if any keys on the keybroad have been preshed on windows
 import msvcrt
 
-# Samething but for Apple computers
-import sys
-import termios
-import tty
-import select
-
-# Just removes the dumb text that just appears at the top of the terminal
+# Just removes the text that appears at the top of the terminal
 os.system('cls' if os.name == 'nt' else 'clear')
+
 
 # ==========================================
 #             COIN FLIP: JACKPOT
 # ==========================================
 
-# Makes it so that they can't type during the slowTypeing and also makes it so that the computer doesn't read the keyboard inputs on windows
+
+# Makes it so that they can't type during the slowTypeing so the game doesn't break
 def clearKeyboard():
+    
     while msvcrt.kbhit():
-        msvcrt.getch() # Reads and gets rid of the pressed key inputs
+        
+        # Reads and gets rid of the pressed key inputs
+        msvcrt.getch()
 
-# Everything it NEEDS for a apple computer to full work with the basic stuff for a windows computer
-
-    while select.select([sys.stdin], [], [], 0)[0]:
-        sys.stdin.read(1)
-oldSettings = termios.tcgetattr(sys.stdin)
-
-try:
-    tty.setcbreak(sys.stdin.fileno())
-
-finally:
-    termios.tcsetattr(sys.stdin, termios.TCSADRAIN, oldSettings)
-
-# End of apple dumb stuff
 
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
