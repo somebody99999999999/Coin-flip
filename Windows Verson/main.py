@@ -23,7 +23,8 @@ def clearKeyboard():
     while msvcrt.kbhit():
         msvcrt.getch() # Reads and gets rid of the pressed key inputs
 
-    # Everything it NEEDS for a apple computer to full work with the basic stuff for a windows computer
+# Everything it NEEDS for a apple computer to full work with the basic stuff for a windows computer
+
     while select.select([sys.stdin], [], [], 0)[0]:
         sys.stdin.read(1)
 oldSettings = termios.tcgetattr(sys.stdin)
@@ -165,18 +166,18 @@ if choice == 'Start':
         print("\n-------------------------------------")
         print("            THE SHOP")
         print("-------------------------------------")
-        print("1. Flip the Coin")
+        print("1. Flip the Coin\n")
         print(
-            f"2. Multiplier Upgrade - Level {multiplier_level}"
+            f"2. Multiplier Upgrade - Level \n{multiplier_level}"
             f" - Cost: {multiplier_cost} coins"
         )
         print(
-            f"3. Jackpot Upgrade - Level {jackpot_level}"
+            f"3. Jackpot Upgrade - Level \n{jackpot_level}"
             f" - Cost: {jackpot_cost} coins"
         )
-        print("4. View Stats")
-        print("5. Prestige")
-        print("6. Reset Game")
+        print("4. View Stats\n")
+        print("5. Prestige\n")
+        print("6. Reset Game\n")
         print("7. Quit")
 
         command = input("\nChoose an option\n> ").strip().lower()
@@ -190,7 +191,7 @@ if choice == 'Start':
             
             # Controls how fast the text goes by in the terminal - the 0.20 and beyond
             clear_screen()
-            slowTyping("Flipping the coin now", 0.20)
+            slowTyping("Flipping the coin now", 0.10)
             slowTyping("...\n\n", 0.25)
 
             # Choose heads or tails randomly.
