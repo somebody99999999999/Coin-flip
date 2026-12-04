@@ -2,7 +2,7 @@ import os
 import time
 import random
 
-# Samething but for Apple computers
+# Imports that are needed for people not typeing during slowTyping becuase it can and might will break the game
 import sys
 import termios
 import tty
