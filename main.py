@@ -1,47 +1,67 @@
 import os
 import time
 import random
-
-# Imports that are needed for people not typeing during slowTyping becuase it can and might will break the game
 import sys
 import termios
 import tty
-import select
 
-# Just removes the dumb text that just appears at the top of the terminal
-os.system('cls' if os.name == 'nt' else 'clear')
-
-
-# Where I planned out how it would look
-# ==========================================
-#             COIN FLIP: JACKPOT
-# ==========================================
-
-
-# Makes it so that they can't type during the slowTypeing so the game don't break and the rest after the def is everything it NEEDS for a apple computer to work
-
-def clearKeyboard():
-
-    while select.select([sys.stdin], [], [], 0)[0]:
-        sys.stdin.read(1)
-oldSettings = termios.tcgetattr(sys.stdin)
-
-try:
-    tty.setcbreak(sys.stdin.fileno())
-
-finally:
-    termios.tcsetattr(sys.stdin, termios.TCSADRAIN, oldSettings)
-
-
+# Just removes the text at the top of the terminal.
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
 
+clear_screen()
+clear_screen()
+
+# Discards any pending keyboard input on macOS/Linux terminals.
+def clearKeyboard():
+    if sys.stdin.isatty():
+        termios.tcflush(sys.stdin.fileno(), termios.TCIFLUSH)
+
 
 # Displays text one character at a time.
+# ORIGINAL FUNCTION — kept unchanged.
 def slowTyping(text, delay=0.03):
     for char in text:
         print(char, end='', flush=True)
         time.sleep(delay)
+
+
+# Protected version for animations.
+# Typed characters are not echoed and pending input is discarded.
+def slowTypingBlocked(text, delay=0.03):
+    if not sys.stdin.isatty():
+        slowTyping(text, delay)
+        return
+
+    fd = sys.stdin.fileno()
+    old_settings = termios.tcgetattr(fd)
+
+    try:
+        # Switch to character-by-character terminal input.
+        tty.setcbreak(fd)
+
+        # Turn off the display of typed characters.
+        new_settings = termios.tcgetattr(fd)
+        new_settings[3] &= ~termios.ECHO
+        termios.tcsetattr(fd, termios.TCSANOW, new_settings)
+
+        # Discard anything typed before the animation starts.
+        termios.tcflush(fd, termios.TCIFLUSH)
+
+        # Run your original typewriter function.
+        slowTyping(text, delay)
+
+    finally:
+        # Discard keys pressed during the animation.
+        termios.tcflush(fd, termios.TCIFLUSH)
+
+        # Restore the terminal exactly as it was.
+        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+
+
+# ==========================================
+#             COIN FLIP: JACKPOT
+# ==========================================
 
 
 # ==========================================
@@ -73,20 +93,24 @@ def show_coin(side):
 
 clearKeyboard()
 clear_screen()
-slowTyping("-------------------------------------\n", 0.02)
-slowTyping("       Coin Flip: Jackpot\n", 0.04)
-slowTyping("-------------------------------------\n", 0.02)
-slowTyping("           .-------.\n")
-slowTyping("          /         \\\n")
-slowTyping("         |  HEADS    |\n")
-slowTyping("         |  or TAILS |\n")
-slowTyping("          \\         /\n")
-slowTyping("           '-------'\n\n")
 
+slowTypingBlocked("-------------------------------------\n", 0.02)
+slowTypingBlocked("       Coin Flip: Jackpot\n", 0.04)
+slowTypingBlocked("-------------------------------------\n", 0.02)
+slowTypingBlocked("           .-------.\n")
+slowTypingBlocked("          /         \\\n")
+slowTypingBlocked("         |  HEADS    |\n")
+slowTypingBlocked("         |  or TAILS |\n")
+slowTypingBlocked("          \\         /\n")
+slowTypingBlocked("           '-------'\n\n")
 
 clearKeyboard()
-choice = input("\nType Start to begin the game or Credits to see them \n\n> ").strip().title()
+choice = input(
+    "\nType Start to begin the game or Credits to see them \n\n> "
+).strip().title()
+
 clear_screen()
+
 
 # ==========================================
 #                PLAY GAME
@@ -96,17 +120,17 @@ if choice == 'Start':
 
     clear_screen()
 
-    slowTyping("Beginning the game...", 0.05)
+    slowTypingBlocked("Beginning the game...", 0.05)
     time.sleep(1)
     clear_screen()
 
-    # Player statistics - stats
+    # Player statistics
     coins = 1000
     total_flips = 0
     heads_count = 0
     tails_count = 0
 
-    # Upgrade variables - Upgrades
+    # Upgrade variables
     multiplier = 1.5
     multiplier_level = 0
     multiplier_cost = 5
@@ -114,11 +138,11 @@ if choice == 'Start':
     jackpot_level = 0
     jackpot_cost = 15
 
-    # Prestige variables - Prestige
+    # Prestige variables
     prestige_points = 0
     prestige_requirement = 1000
 
-    # Main game loop - The whole game
+    # Main game loop
     running = True
 
     while running:
@@ -136,8 +160,8 @@ if choice == 'Start':
         print("             \\         /")
         print("              '-------'")
         print()
-       
-        # Display the players stats.
+
+        # Display the player's stats.
         print(f"Coins: {coins}")
         print(f"Total Flips: {total_flips}")
         print(f"Heads: {heads_count}")
@@ -172,7 +196,7 @@ if choice == 'Start':
             f" - Cost: {jackpot_cost} coins\n"
         )
         print("4. View Stats\n")
-        print("5. Prestige - Rebrith\n")
+        print("5. Prestige - Rebirth\n")
         print("6. Reset Game\n")
         print("7. Quit")
 
@@ -184,19 +208,16 @@ if choice == 'Start':
         if command == "1":
 
             clear_screen()
-            clear_screen()
-            
             clearKeyboard()
 
-            # Controls how fast the text goes by in the terminal - the 0.20 and beyond
-            slowTyping("Flipping the coin now", 0.10)
-            slowTyping("...\n\n", 0.25)
-            clearKeyboard()
+            # Keyboard input is ignored during the animation.
+            slowTypingBlocked("Flipping the coin now", 0.10)
+            slowTypingBlocked("...\n\n", 0.25)
 
             # Choose heads or tails randomly.
             result = random.choice(["HEADS", "TAILS"])
 
-            # Update the flip statistics - stats
+            # Update flip statistics.
             total_flips += 1
 
             if result == "HEADS":
@@ -207,11 +228,9 @@ if choice == 'Start':
             # Calculate the reward.
             reward = max(1, int(multiplier * prestige_bonus))
 
-            # Jackpot upgrades provides a better chance for bonus coins - extra coins.
+            # Jackpot upgrades improve the chance of bonus coins.
             jackpot_chance = min(10 + jackpot_level * 5, 50)
 
-            # Need two because it won't fully clear the screen with only one
-            clear_screen()
             clear_screen()
             print("------------------------------------")
             print(f"        IT LANDED ON {result}!")
@@ -241,7 +260,7 @@ if choice == 'Start':
                 multiplier_level += 1
                 multiplier += 1.5
 
-                # How each new upgrade costs more.
+                # Each new upgrade costs more.
                 multiplier_cost = int(multiplier_cost * 2)
 
                 print("\nMultiplier upgraded!")
@@ -252,14 +271,13 @@ if choice == 'Start':
             time.sleep(1.2)
 
         # ----------------------------------
-        #    OPTION 3: JACKPOT UPGRADES
+        #      OPTION 3: JACKPOT UPGRADE
         # ----------------------------------
         elif command == "3":
 
             if coins >= jackpot_cost:
                 coins -= jackpot_cost
                 jackpot_level += 1
-
 
                 jackpot_cost = int(jackpot_cost * 2.5)
 
@@ -271,11 +289,10 @@ if choice == 'Start':
             time.sleep(1.45)
 
         # ----------------------------------
-        #     OPTION 4: VIEW STATISTICS
+        #       OPTION 4: VIEW STATISTICS
         # ----------------------------------
         elif command == "4":
 
-            clear_screen()
             clear_screen()
             print("========== STATISTICS ==========")
             print(f"Total flips: {total_flips}\n")
@@ -300,7 +317,7 @@ if choice == 'Start':
             clear_screen()
 
         # ----------------------------------
-        #        OPTION 5: PRESTIGE
+        #            OPTION 5: PRESTIGE
         # ----------------------------------
         elif command == "5":
 
@@ -335,14 +352,17 @@ if choice == 'Start':
             time.sleep(1.45)
 
         # ----------------------------------
-        #     OPTION 6: RESET THE GAME
+        #         OPTION 6: RESET THE GAME
         # ----------------------------------
         elif command == "6":
 
-            confirm = input("\nReset all progress? Type yes to confirm: ").strip().lower()
-            
+            confirm = input(
+                "\nReset all progress? Type yes to confirm: "
+            ).strip().lower()
+
             if confirm == "yes":
                 clear_screen()
+
                 coins = 0
                 total_flips = 0
                 heads_count = 0
@@ -365,85 +385,50 @@ if choice == 'Start':
                 time.sleep(1.25)
                 clear_screen()
 
-        # --------------------------------
-        #          OPTION 7: QUIT
-        # --------------------------------
+        # ----------------------------------
+        #              OPTION 7: QUIT
+        # ----------------------------------
         elif command == "7":
 
             clear_screen()
-            clear_screen()
-            slowTyping("The coin stops spinning...\n\n", 0.04)
-            slowTyping("\nThanks for playing Jackpot!\n", 0.04)
+
+            slowTypingBlocked("The coin stops spinning...\n\n", 0.04)
+            slowTypingBlocked("\nThanks for playing Jackpot!\n", 0.04)
 
             time.sleep(1.60)
             clear_screen()
-            clear_screen()
 
-            slowTyping("\nIf you wish to play again\n\n", 0.04)
-            slowTyping("\nPress the up arrow and the return/enter button's one after another\n\n\n", 0.04)
-            
-            # Just stops the main game from running
+            slowTypingBlocked("\nIf you wish to play again\n\n", 0.04)
+            slowTypingBlocked(
+                "\nPress the up arrow and the return/enter button's "
+                "one after another\n\n\n",
+                0.04
+            )
+
+            # Stop the main game from running.
             running = False
 
-
-        # --------------------------------
-        #          INVALID INPUT
-        # --------------------------------
+        # ----------------------------------
+        #             INVALID INPUT
+        # ----------------------------------
         else:
-            # If they pick anything other then the vaild one to seven options this happens
             print("\nInvalid option!\nYou need to Choose from 1-7.")
-
             time.sleep(2)
 
 
 # ----------------------------------
-#            CREDITS
+#               CREDITS
 # ----------------------------------
 elif choice == 'Credits':
 
     clearKeyboard()
     clear_screen()
-    slowTyping("-----------\n", delay=0.05)
-    slowTyping("  Credits", delay=0.1)
-    slowTyping("\n-----------\n", delay=0.05)
-    slowTyping("\nDeveloper - Eduardo R.\n", delay=0.05)
-    slowTyping("\nPast names - LUCKY STREAK\n\n", delay=0.05)
+
+    slowTypingBlocked("-----------\n", delay=0.05)
+    slowTypingBlocked("  Credits", delay=0.1)
+    slowTypingBlocked("\n-----------\n", delay=0.05)
+    slowTypingBlocked("\nDeveloper - Eduardo R.\n", delay=0.05)
+    slowTypingBlocked("\nPast names - LUCKY STREAK\n\n", delay=0.05)
+
     time.sleep(3.5)
     clear_screen()
-
-    slowTyping("\nBut wait there's more...")
-    time.sleep(3)
-    clear_screen()
-    clear_screen()
-
-    slowTyping("-----------\n", delay=0.05)
-    slowTyping("  Credits", delay=0.1)
-    slowTyping("\n-----------\n", delay=0.05)
-
-    slowTyping("\nI had gotten the inspiration for this project\n\n")
-    time.sleep(2)
-
-    slowTyping("From Brian Le's - Honey The Bunny Game\n\n")
-    time.sleep(2)
-    
-    slowTyping("So I'll just like to thank him for the inspiration that I got from his game\n\n\n", delay=0.05)
-    time.sleep(2.5)
-
-    slowTyping("If you wish to play the OG and his game...\n\n")
-    time.sleep(2.5)
-
-    slowTyping("You can just click the link as it appears or when it gets the link to it\n\n")
-    time.sleep(2.5)
-    clear_screen()
-
-    slowTyping("Getting Link Now...\n")
-    time.sleep(3.2)
-
-    slowTyping("Link Found...\n")
-    time.sleep(2.5)
-
-    slowTyping("Printing Link Now...\n")
-    time.sleep(2.5)
-
-    clearKeyboard()
-    print("https://github.com/BrianSE-crtl/Cookie_Clicker\n")
