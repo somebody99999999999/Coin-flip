@@ -414,6 +414,7 @@ elif choice == 'Credits':
     
     slowTyping("So I'll just like to thank him for the inspiration that I got from his game\n\n\n", delay=0.05)
     time.sleep(2.5)
+    clear_screen()
 
     slowTyping("If you wish to play the OG and his game...\n\n")
     time.sleep(2.5)
@@ -424,9 +425,11 @@ elif choice == 'Credits':
 
     slowTyping("Getting Link Now...\n")
     time.sleep(3.2)
+    clear_screen()
 
     slowTyping("Link Found...\n")
     time.sleep(2.5)
+    clear_screen()
 
     slowTyping("Printing Link Now...\n")
     time.sleep(2.5)
