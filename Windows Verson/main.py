@@ -77,14 +77,33 @@ slowTyping("           '-------'\n\n")
 
 
 clearKeyboard()
-choice = input("\nType Start to begin the game or Credits to see them \n\n> ").strip().title()
+firstchoice = input("\nType Start to begin the game or Credits to see them \n\n> ").strip().title()
+
+while not firstchoice:
+    clearKeyboard()
+    clear_screen()
+    slowTyping("-------------------------------------\n", 0.02)
+    slowTyping("       Coin Flip: Jackpot\n", 0.04)
+    slowTyping("-------------------------------------\n", 0.02)
+    slowTyping("           .-------.\n")
+    slowTyping("          /         \\\n")
+    slowTyping("         |  HEADS    |\n")
+    slowTyping("         |  or TAILS |\n")
+    slowTyping("          \\         /\n")
+    slowTyping("           '-------'\n\n")
+
+
+    clearKeyboard()
+    firstchoice = input("\nType Start to begin the game or Credits to see them \n\n> ").strip().title()
+    continue
+
 clear_screen()
 
 # ==========================================
 #                PLAY GAME
 # ==========================================
 
-if choice == 'Start':
+if firstchoice == 'Start':
 
     clear_screen()
 
@@ -392,7 +411,7 @@ if choice == 'Start':
 # ----------------------------------
 #            CREDITS
 # ----------------------------------
-elif choice == 'Credits':
+elif firstchoice == 'Credits':
 
     clearKeyboard()
     clear_screen()
