@@ -381,8 +381,12 @@ if choice == 'Start':
         else:
             # If they pick anything other then the vaild one to seven options this happens
             print("\nInvalid option!\nYou need to Choose from 1-7.")
+            time.sleep(1.5)
 
-            time.sleep(2)
+            # Checks if it isn't one of the valid options it stops inputs and goes back to the select option part
+            if not command:
+                clearKeyboard()
+                continue
 
 
 # ----------------------------------
