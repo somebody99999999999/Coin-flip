@@ -431,7 +431,7 @@ elif choice == 'Credits':
     time.sleep(2.5)
     clear_screen()
 
-    slowTyping("Printing Link Now...\n")
+    slowTyping("Printing Link Now...\n\n")
     time.sleep(2.5)
 
     clearKeyboard()
