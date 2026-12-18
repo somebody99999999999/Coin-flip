@@ -2,29 +2,24 @@ import os
 import time
 import random
 
-# Checks if any keys on the keybroad have been preshed on windows
+# The import that checks if any keys on the keybroad have been pressed on a windows keyboard
 import msvcrt
 
-# Just removes the text that appears at the top of the terminal
-os.system('cls' if os.name == 'nt' else 'clear')
+
+# Just removes the text that appears at the top of the terminal when you open it
+def clear_screen():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+clear_screen()
 
 
-# ==========================================
-#             COIN FLIP: JACKPOT
-# ==========================================
-
-
-# Makes it so that they can't type during the slowTypeing so the game doesn't break
+# Makes it so that they can't type during the slowTypeing so the game doesn't break when they spam the keyboard
 def clearKeyboard():
     
     while msvcrt.kbhit():
         
-        # Reads and gets rid of the pressed key inputs
+        # Reads the inputs coming from the keyboard and gets rid of the pressed keys input so it doesn't break the game
         msvcrt.getch()
-
-
-def clear_screen():
-    os.system('cls' if os.name == 'nt' else 'clear')
 
 
 # Displays text one character at a time.
@@ -34,8 +29,15 @@ def slowTyping(text, delay=0.03):
         time.sleep(delay)
 
 
+# How I wanted it too look
 # ==========================================
-#     How the coin looks on both sides
+#             COIN FLIP: JACKPOT
+# ==========================================
+
+
+
+# ==========================================
+#               Coin Art
 # ==========================================
 
 def show_coin(side):
