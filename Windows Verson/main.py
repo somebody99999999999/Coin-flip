@@ -156,12 +156,12 @@ if choice == 'Start':
         print("-------------------------------------")
         print("1. Flip the Coin\n")
         print(
-            f"2. Multiplier Upgrade - Level \n{multiplier_level}"
-            f" - Cost: {multiplier_cost} coins"
+            f"2. Multiplier Upgrade - Level {multiplier_level}"
+            f" - Cost: {multiplier_cost} coins\n"
         )
         print(
-            f"3. Jackpot Upgrade - Level \n{jackpot_level}"
-            f" - Cost: {jackpot_cost} coins"
+            f"3. Jackpot Upgrade - Level {jackpot_level}"
+            f" - Cost: {jackpot_cost} coins\n"
         )
         print("4. View Stats\n")
         print("5. Prestige\n")
@@ -327,7 +327,8 @@ if choice == 'Start':
         # ----------------------------------
         elif command == "6":
 
-            confirm = input("\nReset all progress? Type yes to confirm: ").strip().lower()
+            clear_screen()
+            confirm = input("Reset all progress? Type yes to confirm: ").strip().lower()
             
             if confirm == "yes":
                 clear_screen()
@@ -367,8 +368,8 @@ if choice == 'Start':
             clear_screen()
             clear_screen()
 
-            slowTyping("\nIf you wish to play again\n\n", 0.04)
-            slowTyping("\nPress the up arrow and the return/enter button's one after another\n\n\n", 0.04)
+            slowTyping("If you wish to play again\n", 0.04)
+            slowTyping("\nPress the up arrow and the return/enter button's one after another\n\n", 0.04)
             
             # Just stops the main game from running
             running = False
